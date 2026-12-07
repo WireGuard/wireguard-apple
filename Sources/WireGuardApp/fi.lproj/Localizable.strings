@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi tai Ethernet";
 "tunnelOnDemandOptionEthernetOnly" = "Vain Ethernet";
 
+"tunnelSectionTitleAuthentication" = "Todennus";
+"tunnelRequireAuthenticationToActivate" = "Vaadi todennus ennen aktivointia";
+
 "addPeerButtonTitle" = "Lisää toinen osapuoli";
 
 "deletePeerButtonTitle" = "Poista osapuoli";
@@ -334,6 +337,8 @@
 "macAppVersion (%@)" = "Sovelluksen versio: %@";
 "macGoBackendVersion (%@)" = "Go -moottorin versio: %@";
 "iosViewPrivateData" = "Todenna nähdäksesi tunnelin yksityiset avaimet.";
+"macAuthenticateToActivateTunnel (%@)" = "aktivoi tunnelin %@";
+"iosAuthenticateToActivateTunnel (%@)" = "Todenna aktivoidaksesi tunnelin %@.";
 "macConfirmAndQuitAlertQuitWireGuard" = "Sulje WireGuard";
 "macConfirmAndQuitAlertCloseWindow" = "Sulje tunneleiden hallinta";
 

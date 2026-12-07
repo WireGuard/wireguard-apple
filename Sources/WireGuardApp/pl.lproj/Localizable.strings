@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi lub sieć ethernet";
 "tunnelOnDemandOptionEthernetOnly" = "Tylko sieć ethernet";
 
+"tunnelSectionTitleAuthentication" = "Uwierzytelnianie";
+"tunnelRequireAuthenticationToActivate" = "Żądaj uwierzytelnienia przed aktywacją";
+
 "addPeerButtonTitle" = "Dodaj Peer'a";
 
 "deletePeerButtonTitle" = "Usuń peer'a";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "wyświetl klucze prywatne tunelu";
 "iosExportPrivateData" = "Uwierzytelnij, aby wyeksportować klucze prywatne tuneli.";
 "iosViewPrivateData" = "Uwierzytelnij, aby zobaczyć klucze prywatne.";
+"macAuthenticateToActivateTunnel (%@)" = "aktywuj tunel %@";
+"iosAuthenticateToActivateTunnel (%@)" = "Uwierzytelnij, aby aktywować tunel %@.";
 
 // Mac alert
 

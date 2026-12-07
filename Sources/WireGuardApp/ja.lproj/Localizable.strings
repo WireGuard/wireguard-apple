@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi または 有線LAN";
 "tunnelOnDemandOptionEthernetOnly" = "有線LANのみ";
 
+"tunnelSectionTitleAuthentication" = "認証";
+"tunnelRequireAuthenticationToActivate" = "有効化の前に認証を要求";
+
 "addPeerButtonTitle" = "ピアを追加";
 
 "deletePeerButtonTitle" = "ピアを削除";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "トンネルの秘密鍵を表示";
 "iosExportPrivateData" = "トンネルの秘密鍵をエクスポートするために認証を行います";
 "iosViewPrivateData" = "トンネルの秘密鍵を表示するために認証を行います";
+"macAuthenticateToActivateTunnel (%@)" = "トンネル %@ を有効にする";
+"iosAuthenticateToActivateTunnel (%@)" = "トンネル %@ を有効にするために認証してください。";
 
 // Mac alert
 

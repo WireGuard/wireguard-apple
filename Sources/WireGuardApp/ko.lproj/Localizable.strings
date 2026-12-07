@@ -127,6 +127,9 @@
 "alertTunnelActivationFailureMessage" = "The tunnel could not be activated. Please ensure that you are connected to the Internet.";
 "tunnelInterfaceListenPort" = "Listen port";
 "tunnelOnDemandOptionEthernetOnly" = "Ethernet only";
+
+"tunnelSectionTitleAuthentication" = "인증";
+"tunnelRequireAuthenticationToActivate" = "활성화 전에 인증 요구";
 "tunnelInterfaceName" = "Name";
 "macToggleStatusButtonWaiting" = "Waiting…";
 "tunnelInterfaceStatus" = "Status";
@@ -200,6 +203,8 @@
 "alertTunnelAlreadyExistsWithThatNameTitle" = "Name already exists";
 "macToggleStatusButtonDeactivating" = "Deactivating…";
 "iosViewPrivateData" = "Authenticate to view tunnel private keys.";
+"macAuthenticateToActivateTunnel (%@)" = "터널 %@을(를) 활성화";
+"iosAuthenticateToActivateTunnel (%@)" = "터널 %@을(를) 활성화하려면 인증하십시오.";
 "tunnelPeerLastHandshakeTime" = "Latest handshake";
 "macAlertPreSharedKeyInvalid" = "Preshared key is invalid";
 "alertBadConfigImportTitle" = "Unable to import tunnel";

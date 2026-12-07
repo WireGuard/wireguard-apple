@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi или Ethernet";
 "tunnelOnDemandOptionEthernetOnly" = "Только Ethernet";
 
+"tunnelSectionTitleAuthentication" = "Аутентификация";
+"tunnelRequireAuthenticationToActivate" = "Запрашивать аутентификацию перед активацией";
+
 "addPeerButtonTitle" = "Добавить пира";
 
 "deletePeerButtonTitle" = "Удалить пира";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "просмотр приватных ключей туннеля";
 "iosExportPrivateData" = "Аутентификация для экспорта приватных ключей туннеля.";
 "iosViewPrivateData" = "Аутентификация для просмотра приватных ключей туннеля.";
+"macAuthenticateToActivateTunnel (%@)" = "активировать туннель %@";
+"iosAuthenticateToActivateTunnel (%@)" = "Аутентифицируйтесь для активации туннеля %@.";
 
 // Mac alert
 

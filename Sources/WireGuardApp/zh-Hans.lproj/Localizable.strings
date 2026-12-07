@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi 或以太网";
 "tunnelOnDemandOptionEthernetOnly" = "仅限以太网";
 
+"tunnelSectionTitleAuthentication" = "认证";
+"tunnelRequireAuthenticationToActivate" = "激活前要求认证";
+
 "addPeerButtonTitle" = "添加节点";
 
 "deletePeerButtonTitle" = "删除节点";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "查看隧道私钥";
 "iosExportPrivateData" = "认证以导出隧道私钥。";
 "iosViewPrivateData" = "认证以查看隧道私钥。";
+"macAuthenticateToActivateTunnel (%@)" = "激活隧道 %@";
+"iosAuthenticateToActivateTunnel (%@)" = "验证身份以激活隧道 %@。";
 
 // Mac alert
 

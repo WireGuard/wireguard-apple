@@ -128,6 +128,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi or ethernet";
 "tunnelOnDemandOptionEthernetOnly" = "Ethernet only";
 
+"tunnelSectionTitleAuthentication" = "Authentication";
+"tunnelRequireAuthenticationToActivate" = "Require authentication before activating";
+
 "addPeerButtonTitle" = "Add peer";
 
 "deletePeerButtonTitle" = "Delete peer";
@@ -413,6 +416,8 @@
 "macViewPrivateData" = "view tunnel private keys";
 "iosExportPrivateData" = "Authenticate to export tunnel private keys.";
 "iosViewPrivateData" = "Authenticate to view tunnel private keys.";
+"macAuthenticateToActivateTunnel (%@)" = "activate the tunnel %@";
+"iosAuthenticateToActivateTunnel (%@)" = "Authenticate to activate the tunnel %@.";
 
 // Mac alert
 

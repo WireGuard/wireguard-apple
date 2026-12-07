@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "WLAN oder LAN";
 "tunnelOnDemandOptionEthernetOnly" = "Nur LAN";
 
+"tunnelSectionTitleAuthentication" = "Authentifizierung";
+"tunnelRequireAuthenticationToActivate" = "Authentifizierung vor Aktivierung verlangen";
+
 "addPeerButtonTitle" = "Peer hinzufügen";
 
 "deletePeerButtonTitle" = "Peer löschen";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "zeige private Schlüssel für Tunnel";
 "iosExportPrivateData" = "Authentifizieren, um private Schlüssel für Tunnel zu exportieren.";
 "iosViewPrivateData" = "Authentifizieren, um private Schlüssel für Tunnel anzuzeigen.";
+"macAuthenticateToActivateTunnel (%@)" = "aktiviere den Tunnel %@";
+"iosAuthenticateToActivateTunnel (%@)" = "Authentifizieren, um den Tunnel %@ zu aktivieren.";
 
 // Mac alert
 

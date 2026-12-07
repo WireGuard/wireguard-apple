@@ -14,12 +14,14 @@ class TunnelEditTableViewController: UITableViewController {
         case peer(_ peer: TunnelViewModel.PeerData)
         case addPeer
         case onDemand
+        case authentication
 
         static func == (lhs: Section, rhs: Section) -> Bool {
             switch (lhs, rhs) {
             case (.interface, .interface),
                  (.addPeer, .addPeer),
-                 (.onDemand, .onDemand):
+                 (.onDemand, .onDemand),
+                 (.authentication, .authentication):
                 return true
             case let (.peer(peerA), .peer(peerB)):
                 return peerA.index == peerB.index
@@ -53,6 +55,7 @@ class TunnelEditTableViewController: UITableViewController {
     let tunnel: TunnelContainer?
     let tunnelViewModel: TunnelViewModel
     var onDemandViewModel: ActivateOnDemandViewModel
+    var isAuthenticationRequiredToActivate: Bool
     private var sections = [Section]()
 
     // Use this initializer to edit an existing tunnel.
@@ -61,6 +64,7 @@ class TunnelEditTableViewController: UITableViewController {
         self.tunnel = tunnel
         tunnelViewModel = TunnelViewModel(tunnelConfiguration: tunnel.tunnelConfiguration)
         onDemandViewModel = ActivateOnDemandViewModel(tunnel: tunnel)
+        isAuthenticationRequiredToActivate = tunnel.isAuthenticationRequiredToActivate
         super.init(style: .grouped)
         loadSections()
     }
@@ -71,6 +75,7 @@ class TunnelEditTableViewController: UITableViewController {
         tunnel = nil
         tunnelViewModel = TunnelViewModel(tunnelConfiguration: nil)
         onDemandViewModel = ActivateOnDemandViewModel()
+        isAuthenticationRequiredToActivate = false
         super.init(style: .grouped)
         loadSections()
     }
@@ -101,6 +106,7 @@ class TunnelEditTableViewController: UITableViewController {
         tunnelViewModel.peersData.forEach { sections.append(.peer($0)) }
         sections.append(.addPeer)
         sections.append(.onDemand)
+        sections.append(.authentication)
     }
 
     @objc func saveTapped() {
@@ -116,7 +122,7 @@ class TunnelEditTableViewController: UITableViewController {
             let onDemandOption = onDemandViewModel.toOnDemandOption()
             if let tunnel = tunnel {
                 // We're modifying an existing tunnel
-                tunnelsManager.modify(tunnel: tunnel, tunnelConfiguration: tunnelConfiguration, onDemandOption: onDemandOption) { [weak self] error in
+                tunnelsManager.modify(tunnel: tunnel, tunnelConfiguration: tunnelConfiguration, onDemandOption: onDemandOption, isAuthenticationRequiredToActivate: isAuthenticationRequiredToActivate) { [weak self] error in
                     if let error = error {
                         ErrorPresenter.showErrorAlert(error: error, from: self)
                     } else {
@@ -126,7 +132,7 @@ class TunnelEditTableViewController: UITableViewController {
                 }
             } else {
                 // We're adding a new tunnel
-                tunnelsManager.add(tunnelConfiguration: tunnelConfiguration, onDemandOption: onDemandOption) { [weak self] result in
+                tunnelsManager.add(tunnelConfiguration: tunnelConfiguration, onDemandOption: onDemandOption, isAuthenticationRequiredToActivate: isAuthenticationRequiredToActivate) { [weak self] result in
                     switch result {
                     case .failure(let error):
                         ErrorPresenter.showErrorAlert(error: error, from: self)
@@ -167,6 +173,8 @@ extension TunnelEditTableViewController {
             } else {
                 return 2
             }
+        case .authentication:
+            return 1
         }
     }
 
@@ -180,6 +188,8 @@ extension TunnelEditTableViewController {
             return nil
         case .onDemand:
             return tr("tunnelSectionTitleOnDemand")
+        case .authentication:
+            return tr("tunnelSectionTitleAuthentication")
         }
     }
 
@@ -193,6 +203,8 @@ extension TunnelEditTableViewController {
             return addPeerCell(for: tableView, at: indexPath)
         case .onDemand:
             return onDemandCell(for: tableView, at: indexPath)
+        case .authentication:
+            return authenticationCell(for: tableView, at: indexPath)
         }
     }
 
@@ -449,6 +461,17 @@ extension TunnelEditTableViewController {
             cell.detailMessage = onDemandViewModel.localizedSSIDDescription
             return cell
         }
+    }
+
+    private func authenticationCell(for tableView: UITableView, at indexPath: IndexPath) -> UITableViewCell {
+        let cell: SwitchCell = tableView.dequeueReusableCell(for: indexPath)
+        cell.message = tr("tunnelRequireAuthenticationToActivate")
+        cell.isOn = isAuthenticationRequiredToActivate
+        cell.onSwitchToggled = { [weak self] isOn in
+            guard let self = self else { return }
+            self.isAuthenticationRequiredToActivate = isOn
+        }
+        return cell
     }
 
     func appendEmptyPeer() -> IndexSet {

@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi ali Ethernet";
 "tunnelOnDemandOptionEthernetOnly" = "Samo Ethernet";
 
+"tunnelSectionTitleAuthentication" = "Preverjanje pristnosti";
+"tunnelRequireAuthenticationToActivate" = "Zahtevaj preverjanje pristnosti pred aktiviranjem";
+
 "addPeerButtonTitle" = "Dodaj vrstnika";
 
 "deletePeerButtonTitle" = "Izbriši vrstnika";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "prikaži zasebne ključe tunela";
 "iosExportPrivateData" = "Za izvoz zasebnih ključev tunelov se prijavite.";
 "iosViewPrivateData" = "Za ogled zasebnih ključev tunelov se prijavite.";
+"macAuthenticateToActivateTunnel (%@)" = "aktiviraj predor %@";
+"iosAuthenticateToActivateTunnel (%@)" = "Za aktiviranje predora %@ se preverite.";
 
 // Mac alert
 

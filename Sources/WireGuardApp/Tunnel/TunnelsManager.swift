@@ -117,7 +117,7 @@ class TunnelsManager {
         }
     }
 
-    func add(tunnelConfiguration: TunnelConfiguration, onDemandOption: ActivateOnDemandOption = .off, completionHandler: @escaping (Result<TunnelContainer, TunnelsManagerError>) -> Void) {
+    func add(tunnelConfiguration: TunnelConfiguration, onDemandOption: ActivateOnDemandOption = .off, isAuthenticationRequiredToActivate: Bool = false, completionHandler: @escaping (Result<TunnelContainer, TunnelsManagerError>) -> Void) {
         let tunnelName = tunnelConfiguration.name ?? ""
         if tunnelName.isEmpty {
             completionHandler(.failure(TunnelsManagerError.tunnelNameEmpty))
@@ -131,6 +131,7 @@ class TunnelsManager {
 
         let tunnelProviderManager = NETunnelProviderManager()
         tunnelProviderManager.setTunnelConfiguration(tunnelConfiguration)
+        tunnelProviderManager.isAuthenticationRequiredToActivate = isAuthenticationRequiredToActivate
         tunnelProviderManager.isEnabled = true
 
         onDemandOption.apply(on: tunnelProviderManager)
@@ -152,7 +153,10 @@ class TunnelsManager {
             // This is an ugly hack to reactivate the tunnel that has been deactivated like that.
             if let activeTunnel = activeTunnel {
                 if activeTunnel.status == .inactive || activeTunnel.status == .deactivating {
-                    self.startActivation(of: activeTunnel)
+                    // The tunnel was already activated by the user before it got deactivated
+                    // by the system because of the addition above. Restore it as it was,
+                    // without asking the user to authenticate for it a second time.
+                    self.startActivationWithoutAuthentication(of: activeTunnel)
                 }
                 if activeTunnel.status == .active || activeTunnel.status == .activating {
                     activeTunnel.status = .restarting
@@ -208,6 +212,7 @@ class TunnelsManager {
 
     func modify(tunnel: TunnelContainer, tunnelConfiguration: TunnelConfiguration,
                 onDemandOption: ActivateOnDemandOption,
+                isAuthenticationRequiredToActivate: Bool = false,
                 shouldEnsureOnDemandEnabled: Bool = false,
                 completionHandler: @escaping (TunnelsManagerError?) -> Void) {
         let tunnelName = tunnelConfiguration.name ?? ""
@@ -222,7 +227,9 @@ class TunnelsManager {
         if isIntroducingOnDemandRules && tunnel.status != .inactive && tunnel.status != .deactivating {
             tunnel.onDeactivated = { [weak self] in
                 self?.modify(tunnel: tunnel, tunnelConfiguration: tunnelConfiguration,
-                             onDemandOption: onDemandOption, shouldEnsureOnDemandEnabled: true,
+                             onDemandOption: onDemandOption,
+                             isAuthenticationRequiredToActivate: isAuthenticationRequiredToActivate,
+                             shouldEnsureOnDemandEnabled: true,
                              completionHandler: completionHandler)
             }
             self.startDeactivation(of: tunnel)
@@ -246,6 +253,8 @@ class TunnelsManager {
             tunnelProviderManager.setTunnelConfiguration(tunnelConfiguration)
             isTunnelConfigurationChanged = true
         }
+        // Has to come after setTunnelConfiguration, which replaces the protocol configuration entirely
+        tunnelProviderManager.isAuthenticationRequiredToActivate = isAuthenticationRequiredToActivate
         tunnelProviderManager.isEnabled = true
 
         let isActivatingOnDemand = !tunnelProviderManager.isOnDemandEnabled && shouldEnsureOnDemandEnabled
@@ -435,6 +444,30 @@ class TunnelsManager {
             return
         }
 
+        if tunnel.isAuthenticationRequiredToActivate {
+            #if os(macOS)
+            let reason = tr(format: "macAuthenticateToActivateTunnel (%@)", tunnel.name)
+            #elseif os(iOS)
+            let reason = tr(format: "iosAuthenticateToActivateTunnel (%@)", tunnel.name)
+            #else
+            #error("Unimplemented")
+            #endif
+            PrivateDataConfirmation.confirmAccess(to: reason) { [weak self] in
+                self?.startActivationWithoutAuthentication(of: tunnel)
+            }
+            return
+        }
+
+        startActivationWithoutAuthentication(of: tunnel)
+    }
+
+    private func startActivationWithoutAuthentication(of tunnel: TunnelContainer) {
+        guard tunnels.contains(tunnel) else { return } // Ensure it's not deleted
+        guard tunnel.status == .inactive else {
+            activationDelegate?.tunnelActivationAttemptFailed(tunnel: tunnel, error: .tunnelIsNotInactive)
+            return
+        }
+
         if let alreadyWaitingTunnel = tunnels.first(where: { $0.status == .waiting }) {
             alreadyWaitingTunnel.status = .inactive
         }
@@ -569,6 +602,7 @@ class TunnelContainer: NSObject {
 
     @objc dynamic var isActivateOnDemandEnabled: Bool
     @objc dynamic var hasOnDemandRules: Bool
+    @objc dynamic var isAuthenticationRequiredToActivate: Bool
 
     var isAttemptingActivation = false {
         didSet {
@@ -600,6 +634,7 @@ class TunnelContainer: NSObject {
         didSet {
             isActivateOnDemandEnabled = tunnelProvider.isOnDemandEnabled && tunnelProvider.isEnabled
             hasOnDemandRules = !(tunnelProvider.onDemandRules ?? []).isEmpty
+            isAuthenticationRequiredToActivate = tunnelProvider.isAuthenticationRequiredToActivate
         }
     }
 
@@ -623,6 +658,7 @@ class TunnelContainer: NSObject {
         self.status = status
         isActivateOnDemandEnabled = tunnel.isOnDemandEnabled && tunnel.isEnabled
         hasOnDemandRules = !(tunnel.onDemandRules ?? []).isEmpty
+        isAuthenticationRequiredToActivate = tunnel.isAuthenticationRequiredToActivate
         tunnelProvider = tunnel
         super.init()
     }
@@ -736,6 +772,17 @@ extension NETunnelProviderManager {
             objc_setAssociatedObject(self, &NETunnelProviderManager.cachedConfigKey, config, objc_AssociationPolicy.OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         }
         return config
+    }
+
+    var isAuthenticationRequiredToActivate: Bool {
+        get {
+            let providerConfiguration = (protocolConfiguration as? NETunnelProviderProtocol)?.providerConfiguration
+            return TunnelActivationAuthentication.isRequired(in: providerConfiguration)
+        }
+        set {
+            guard let tunnelProviderProtocol = protocolConfiguration as? NETunnelProviderProtocol else { return }
+            tunnelProviderProtocol.providerConfiguration = TunnelActivationAuthentication.apply(isRequired: newValue, to: tunnelProviderProtocol.providerConfiguration)
+        }
     }
 
     func setTunnelConfiguration(_ tunnelConfiguration: TunnelConfiguration) {
