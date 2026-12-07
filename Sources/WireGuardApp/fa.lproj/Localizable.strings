@@ -115,6 +115,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "وای‌فای یا اترنت";
 "tunnelOnDemandOptionEthernetOnly" = "تنها اترنت";
 
+"tunnelSectionTitleAuthentication" = "احراز هویت";
+"tunnelRequireAuthenticationToActivate" = "قبل از فعال‌سازی احراز هویت لازم است";
+
 "addPeerButtonTitle" = "افزودن همتا";
 
 "deletePeerButtonTitle" = "حذف همتا";
@@ -387,6 +390,8 @@
 "macAppStoreUpdatingAlertMessage" = "App Store would like to update WireGuard";
 "macUnusableTunnelMessage" = "The configuration for this tunnel cannot be found in the keychain.";
 "iosViewPrivateData" = "Authenticate to view tunnel private keys.";
+"macAuthenticateToActivateTunnel (%@)" = "تونل %@ را فعال می‌کند";
+"iosAuthenticateToActivateTunnel (%@)" = "برای فعال‌سازی تونل %@ احراز هویت کنید.";
 "macToolTipToggleStatus" = "Toggle status (⌘T)";
 "macTunnelsMenuTitle" = "Tunnels";
 "scanQRCodeTipText" = "Tip: Generate with `qrencode -t ansiutf8 < tunnel.conf`";

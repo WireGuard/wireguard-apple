@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi veya ethernet";
 "tunnelOnDemandOptionEthernetOnly" = "Sadece ethernet";
 
+"tunnelSectionTitleAuthentication" = "Kimlik doğrulama";
+"tunnelRequireAuthenticationToActivate" = "Etkinleştirmeden önce kimlik doğrulama iste";
+
 "addPeerButtonTitle" = "Eş ekle";
 
 "deletePeerButtonTitle" = "Eşi sil";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "tünel özel anahtarlarını görüntüle";
 "iosExportPrivateData" = "Tünel özel anahtarlarını dışa aktarmak için kimlik doğrulaması yapın.";
 "iosViewPrivateData" = "Tünel özel anahtarlarını görüntülemek için kimlik doğrulaması yapın.";
+"macAuthenticateToActivateTunnel (%@)" = "%@ tünelini etkinleştir";
+"iosAuthenticateToActivateTunnel (%@)" = "%@ tünelini etkinleştirmek için kimliğinizi doğrulayın.";
 
 // Mac alert
 

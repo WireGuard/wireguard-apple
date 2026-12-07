@@ -60,6 +60,14 @@ class TunnelEditViewController: NSViewController {
         return checkbox
     }()
 
+    let requireAuthenticationCheckbox: NSButton = {
+        let checkbox = NSButton()
+        checkbox.title = tr("tunnelRequireAuthenticationToActivate")
+        checkbox.setButtonType(.switch)
+        checkbox.state = .off
+        return checkbox
+    }()
+
     let discardButton: NSButton = {
         let button = NSButton()
         button.title = tr("macEditDiscard")
@@ -106,6 +114,7 @@ class TunnelEditViewController: NSViewController {
             // Editing an existing tunnel
             let tunnelConfiguration = tunnel.tunnelConfiguration!
             nameRow.value = tunnel.name
+            requireAuthenticationCheckbox.state = tunnel.isAuthenticationRequiredToActivate ? .on : .off
             textView.string = tunnelConfiguration.asWgQuickConfig()
             publicKeyRow.value = tunnelConfiguration.interface.privateKey.publicKey.base64Key
             textView.privateKeyString = tunnelConfiguration.interface.privateKey.base64Key
@@ -156,7 +165,7 @@ class TunnelEditViewController: NSViewController {
         let margin: CGFloat = 20
         let internalSpacing: CGFloat = 10
 
-        let editorStackView = NSStackView(views: [nameRow, publicKeyRow, onDemandControlsRow, scrollView])
+        let editorStackView = NSStackView(views: [nameRow, publicKeyRow, onDemandControlsRow, requireAuthenticationCheckbox, scrollView])
         editorStackView.orientation = .vertical
         editorStackView.setHuggingPriority(.defaultHigh, for: .horizontal)
         editorStackView.spacing = internalSpacing
@@ -198,6 +207,7 @@ class TunnelEditViewController: NSViewController {
 
         onDemandControlsRow.saveToViewModel()
         let onDemandOption = onDemandViewModel.toOnDemandOption()
+        let isAuthenticationRequiredToActivate = (requireAuthenticationCheckbox.state == .on)
 
         let isTunnelModifiedWithoutChangingName = (tunnel != nil && tunnel!.name == name)
         guard isTunnelModifiedWithoutChangingName || tunnelsManager.tunnel(named: name) == nil else {
@@ -233,7 +243,7 @@ class TunnelEditViewController: NSViewController {
 
         if let tunnel = tunnel {
             // We're modifying an existing tunnel
-            tunnelsManager.modify(tunnel: tunnel, tunnelConfiguration: tunnelConfiguration, onDemandOption: onDemandOption) { [weak self] error in
+            tunnelsManager.modify(tunnel: tunnel, tunnelConfiguration: tunnelConfiguration, onDemandOption: onDemandOption, isAuthenticationRequiredToActivate: isAuthenticationRequiredToActivate) { [weak self] error in
                 guard let self = self else { return }
                 self.setUserInteractionEnabled(true)
                 if let error = error {
@@ -245,7 +255,7 @@ class TunnelEditViewController: NSViewController {
             }
         } else {
             // We're creating a new tunnel
-            self.tunnelsManager.add(tunnelConfiguration: tunnelConfiguration, onDemandOption: onDemandOption) { [weak self] result in
+            self.tunnelsManager.add(tunnelConfiguration: tunnelConfiguration, onDemandOption: onDemandOption, isAuthenticationRequiredToActivate: isAuthenticationRequiredToActivate) { [weak self] result in
                 guard let self = self else { return }
                 self.setUserInteractionEnabled(true)
                 switch result {

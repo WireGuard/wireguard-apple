@@ -167,6 +167,9 @@
 "tunnelHandshakeTimestampNow" = "Now";
 "alertTunnelActivationFailureMessage" = "The tunnel could not be activated. Please ensure that you are connected to the Internet.";
 "tunnelOnDemandOptionEthernetOnly" = "Ethernet only";
+
+"tunnelSectionTitleAuthentication" = "Autentikasi";
+"tunnelRequireAuthenticationToActivate" = "Minta autentikasi sebelum mengaktifkan";
 "macMenuHideOtherApps" = "Hide Others";
 "alertCantOpenInputZipFileMessage" = "The zip archive could not be read.";
 "alertInvalidInterfaceMessagePrivateKeyInvalid" = "Interface’s private key must be a 32-byte key in base64 encoding";
@@ -227,6 +230,8 @@
 "macExportPrivateData" = "export tunnel private keys";
 "alertTunnelAlreadyExistsWithThatNameTitle" = "Name already exists";
 "iosViewPrivateData" = "Authenticate to view tunnel private keys.";
+"macAuthenticateToActivateTunnel (%@)" = "aktifkan tunnel %@";
+"iosAuthenticateToActivateTunnel (%@)" = "Autentikasi untuk mengaktifkan tunnel %@.";
 "macAlertPreSharedKeyInvalid" = "Preshared key is invalid";
 "macEditSave" = "Save";
 "macConfirmAndQuitAlertCloseWindow" = "Close Tunnels Manager";

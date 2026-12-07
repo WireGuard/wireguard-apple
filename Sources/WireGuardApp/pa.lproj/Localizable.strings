@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "ਵਾਈ-ਫ਼ਾਈ ਜਾਂ ਈਥਰਨੈੱਟ";
 "tunnelOnDemandOptionEthernetOnly" = "ਸਿਰਫ਼ ਈਥਰਨੈੱਟ ਹੀ";
 
+"tunnelSectionTitleAuthentication" = "ਪ੍ਮਾਣੀਕਰਨ";
+"tunnelRequireAuthenticationToActivate" = "ਸਰਗਰਮ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਪ੍ਮਾਣੀਕਰਨ ਮੰਗੋ";
+
 "addPeerButtonTitle" = "ਪੀਅਰ ਜੋੜੋ";
 
 "deletePeerButtonTitle" = "ਪੀਅਰ ਨੂੰ ਹਟਾਓ";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "ਟਨਲ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀਆਂ ਵੇਖੋ";
 "iosExportPrivateData" = "ਟਨਲ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀਆਂ ਨੂੰ ਬਰਾਮਦ ਕਰਨ ਲਈ ਪਰਮਾਣਕਿਤਾ।";
 "iosViewPrivateData" = "ਟਨਲ ਪ੍ਰਾਈਵੇਟ ਕੁੰਜੀਆਂ ਨੂੰ ਵੇਖਣ ਲਈ ਪਰਮਾਣਕਿਤਾ।";
+"macAuthenticateToActivateTunnel (%@)" = "ਟਨਲ %@ ਨੂੰ ਸਰਗਰਮ ਕਰੋ";
+"iosAuthenticateToActivateTunnel (%@)" = "ਟਨਲ %@ ਸਰਗਰਮ ਕਰਨ ਲਈ ਪ੍ਮਾਣੀਕਰਨ ਕਰੋ।";
 
 // Mac alert
 

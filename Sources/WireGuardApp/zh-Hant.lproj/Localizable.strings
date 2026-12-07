@@ -163,6 +163,9 @@
 "alertUnableToRemovePreviousLogTitle" = "Log export failed";
 "alertTunnelActivationFailureMessage" = "The tunnel could not be activated. Please ensure that you are connected to the Internet.";
 "tunnelOnDemandOptionEthernetOnly" = "Ethernet only";
+
+"tunnelSectionTitleAuthentication" = "認證";
+"tunnelRequireAuthenticationToActivate" = "啟用前要求認證";
 "macMenuHideOtherApps" = "Hide Others";
 "alertCantOpenInputZipFileMessage" = "The zip archive could not be read.";
 "alertInvalidInterfaceMessagePrivateKeyInvalid" = "Interface’s private key must be a 32-byte key in base64 encoding";
@@ -226,6 +229,8 @@
 "macExportPrivateData" = "export tunnel private keys";
 "alertTunnelAlreadyExistsWithThatNameTitle" = "Name already exists";
 "iosViewPrivateData" = "Authenticate to view tunnel private keys.";
+"macAuthenticateToActivateTunnel (%@)" = "啟用通道 %@";
+"iosAuthenticateToActivateTunnel (%@)" = "驗證身分以啟用通道 %@。";
 "tunnelPeerLastHandshakeTime" = "Latest handshake";
 "macAlertPreSharedKeyInvalid" = "Preshared key is invalid";
 "macEditSave" = "Save";

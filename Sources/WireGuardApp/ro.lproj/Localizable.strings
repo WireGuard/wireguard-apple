@@ -118,6 +118,9 @@
 "tunnelOnDemandOptionWiFiOrEthernet" = "Wi-Fi sau ethernet";
 "tunnelOnDemandOptionEthernetOnly" = "Doar ethernet";
 
+"tunnelSectionTitleAuthentication" = "Autentificare";
+"tunnelRequireAuthenticationToActivate" = "Solicită autentificarea înainte de activare";
+
 "addPeerButtonTitle" = "Adăugare pereche";
 
 "deletePeerButtonTitle" = "Ștergere pereche";
@@ -402,6 +405,8 @@
 "macViewPrivateData" = "vizualizare chei private de tunel";
 "iosExportPrivateData" = "Autentifică-te pentru a exporta cheile private de tunel.";
 "iosViewPrivateData" = "Autentifică-te pentru a vizualiza cheile private de tunel.";
+"macAuthenticateToActivateTunnel (%@)" = "activează tunelul %@";
+"iosAuthenticateToActivateTunnel (%@)" = "Autentifică-te pentru a activa tunelul %@.";
 
 // Mac alert
 
